@@ -22,10 +22,12 @@ indices 59915, 32342, 43454 and 10994. See the
 The `correct_labels` parameter of `mnist_load_train_ex` specifies whether
 these four labels are corrected.
 
-## C loader
+## c/utils
+
+[`c/utils`](c/utils) provides a few C helper functions in relation to the
+MNIST database.
 
 [`c/utils/load-db.h`](c/utils/load-db.h) provides these loading functions:
-
 - `mnist_load_train(db_path)` loads the training set and corrects four known
   incorrect labels.
 - `mnist_load_train_ex(db_path, correct_labels)` loads the training set with
@@ -34,3 +36,5 @@ these four labels are corrected.
 
 Each function returns `NULL` on failure. The caller must release a
 successfully returned `db` with `free(db)`.
+
+See also the [`README.md`])(c/utils/README.md) in this directory.
