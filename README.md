@@ -37,4 +37,4 @@ MNIST database.
 Each function returns `NULL` on failure. The caller must release a
 successfully returned `db` with `free(db)`.
 
-See also the [`README.md`])(c/utils/README.md) in this directory.
+See also the [`README.md`](c/utils/README.md) in this directory.
