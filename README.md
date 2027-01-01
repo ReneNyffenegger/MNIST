@@ -1,0 +1,29 @@
+# The gunzipped MNIST database of handwritten digits and related stuff
+
+MNIST is a database of handwritten digits consisting of a training set of
+60,000 examples and a test set of 10,000 examples.
+
+In this repo, the database is stored in the [`db`](db) directory. The
+original files are usually gzip-compressed; here they are gunzipped.
+
+- `train-images-idx3-ubyte`: training set images
+- `train-labels-idx1-ubyte`: training set labels
+- `t10k-images-idx3-ubyte`: test set images
+- `t10k-labels-idx1-ubyte`: test set labels
+
+The first 5,000 examples of the test set are taken from the original NIST
+training set. The last 5,000 are taken from the original NIST test set.
+The first 5,000 are cleaner and easier than the last 5,000.
+
+## C loader
+
+[`c/utils/load-db.h`](c/utils/load-db.h) provides these loading functions:
+
+- `mnist_load_train(db_path)` loads the training set and corrects four known
+  incorrect labels.
+- `mnist_load_train_ex(db_path, correct_labels)` loads the training set with
+  label correction enabled or disabled.
+- `mnist_load_test(db_path)` loads the test set.
+
+Each function returns `NULL` on failure. The caller must release a
+successfully returned `db` with `free(db)`.
