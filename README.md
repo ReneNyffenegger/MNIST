@@ -15,6 +15,13 @@ The first 5,000 examples of the test set are taken from the original NIST
 training set. The last 5,000 are taken from the original NIST test set.
 The first 5,000 are cleaner and easier than the last 5,000.
 
+The original MNIST training set contains at least four incorrect labels, at
+indices 59915, 32342, 43454 and 10994. See the
+[IEEE paper](https://ieeexplore.ieee.org/document/8851920) and
+[Reddit discussion](https://www.reddit.com/r/mlscaling/comments/1ebnmgv/errors_in_mnist/?solution=286707f5b794a55c286707f5b794a55c&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33126594f77a99e807d9565a5c8074dafff&jsc_orig_r=).
+The `correct_labels` parameter of `mnist_load_train_ex` specifies whether
+these four labels are corrected.
+
 ## C loader
 
 [`c/utils/load-db.h`](c/utils/load-db.h) provides these loading functions:
