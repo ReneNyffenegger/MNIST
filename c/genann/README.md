@@ -1,3 +1,8 @@
+> [!CAUTION]
+> This repo is obsoleted, scheduled for deletion, and
+> being replaced by [MNIST -> c/genann](https://github.com/ReneNyffenegger/MNIST/tree/master/c/genann).
+
+
 # Traning a Neural Network on MNIST with genann
 
 [genann](https://github.com/codeplea/genann) is a simple neural nerwork library in C99 written by
