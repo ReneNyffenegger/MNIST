@@ -14,8 +14,11 @@ extern "C" {
 #define MNIST_TRAIN_COUNT 60000
 #define MNIST_TEST_COUNT  10000
 
+// Width and height of an MNIST image in pixels.
+#define MNIST_IMAGE_DIM 28
+
 typedef struct {
-   unsigned char pixel[28][28];
+   unsigned char pixel[MNIST_IMAGE_DIM][MNIST_IMAGE_DIM];
 } mnist_image;
 
 typedef struct { mnist_image images[MNIST_TRAIN_COUNT]; unsigned char labels[MNIST_TRAIN_COUNT]; } mnist_train;
@@ -104,7 +107,8 @@ static int mnist_load_from_db( // {{{
       image_dim[i] = read_big_endian_uint(ifp);
    }
 
-   if (image_dim[0] != 28 || image_dim[1] != 28) {
+// Check both image dimensions against the expected size.
+   if (image_dim[0] != MNIST_IMAGE_DIM || image_dim[1] != MNIST_IMAGE_DIM) {
       return_code = -2; // Not a valid image file
       goto cleanup;
    }
