@@ -38,3 +38,9 @@ Each function returns `NULL` on failure. The caller must release a
 successfully returned `db` with `free(db)`.
 
 See also the [`README.md`](c/utils/README.md) in this directory.
+
+## c/genann
+
+The [`c/genann`](c/genann/) uses the [genann](https://github.com/codeplea/genann) library
+to train the recognition of the digits. See the corresponding [`README.md`](c/genann/README.md)
+for more information.
